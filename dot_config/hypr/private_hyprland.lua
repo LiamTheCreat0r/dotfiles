@@ -79,6 +79,11 @@ hl.env("HYPRCURSOR_SIZE", "30")
 -- The cursor above is 30: the nearest Adwaita size to 24 × 1.125, so it stays sharp.
 hl.env("QT_SCALE_FACTOR", "1.125")
 
+-- Qt apps (Dolphin etc.) use the KDE platform theme so they get the Breeze style
+-- and the full kdeglobals (Breeze Dark) palette. Without it Qt falls back to a
+-- Fusion palette that mixes with Dolphin's own scheme: white alternate rows, dark text.
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+
 -- FreeType stem darkening: thickens thin glyph stems at small sizes, the way
 -- macOS renders text. Applies to TrueType fonts through the autohinter, which
 -- fontconfig enables (autohint + hintslight). Restart apps to pick it up.
