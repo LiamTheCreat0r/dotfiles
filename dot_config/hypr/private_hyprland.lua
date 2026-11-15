@@ -84,6 +84,10 @@ hl.env("QT_SCALE_FACTOR", "1.125")
 -- Fusion palette that mixes with Dolphin's own scheme: white alternate rows, dark text.
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
+-- Steam is X11-only. With xwayland.force_zero_scaling it renders at native
+-- resolution, so it scales its own UI: 1.6 monitor × 1.125 app scale ≈ 1.8.
+hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.8")
+
 -- FreeType stem darkening: thickens thin glyph stems at small sizes, the way
 -- macOS renders text. Applies to TrueType fonts through the autohinter, which
 -- fontconfig enables (autohint + hintslight). Restart apps to pick it up.
@@ -238,6 +242,15 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+    },
+})
+
+-- Let XWayland apps render at native resolution instead of being upscaled
+-- (blurry) by the compositor. They then appear at 1x, so apps that support it
+-- scale themselves (see STEAM_FORCE_DESKTOPUI_SCALING above).
+hl.config({
+    xwayland = {
+        force_zero_scaling = true,
     },
 })
 
