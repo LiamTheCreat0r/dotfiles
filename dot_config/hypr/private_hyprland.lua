@@ -338,15 +338,34 @@ hl.bind(mainMod .. " + code:52", function()
         hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "W" }))
     end
 end)
--- Cmd+Backspace = move selected files to trash in file managers (sends Delete),
--- delete previous word everywhere else
+-- Text deletion, mac-style. Terminals get the readline/zle keys (zsh emacs keymap:
+-- Ctrl+W = backward-kill-word, Ctrl+U = kill-whole-line); GUI apps get the usual
+-- Ctrl+Backspace / select-line-then-Backspace.
 local fileManagerClasses = { ["org.gnome.Nautilus"] = true, ["org.kde.dolphin"] = true }
+local terminalClasses    = { ["kitty"] = true, ["com.mitchellh.ghostty"] = true }
+local function send(mods, key)
+    hl.dispatch(hl.dsp.send_shortcut({ mods = mods, key = key }))
+end
+-- Alt+Backspace = delete previous word
+hl.bind("ALT + BackSpace", function()
+    local win = hl.get_active_window()
+    if win and terminalClasses[win.class] then
+        send("CTRL", "W")
+    else
+        send("CTRL", "BackSpace")
+    end
+end, { repeating = true })
+-- Cmd+Backspace = delete the whole line; in file managers, move selected files to trash
 hl.bind(mainMod .. " + BackSpace", function()
     local win = hl.get_active_window()
     if win and fileManagerClasses[win.class] then
-        hl.dispatch(hl.dsp.send_shortcut({ mods = "", key = "Delete" }))
+        send("", "Delete")
+    elseif win and terminalClasses[win.class] then
+        send("CTRL", "U")
     else
-        hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "BackSpace" }))
+        send("", "End")
+        send("SHIFT", "Home")
+        send("", "BackSpace")
     end
 end, { repeating = true })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
