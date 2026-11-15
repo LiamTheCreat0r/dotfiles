@@ -2,7 +2,7 @@ config_version = 16
 
 [bar.default]
 center = []
-end = [ "tray", "network", "bluetooth", "volume", "battery", "clock", "date", "session" ]
+end = [ "tray", "network", "bluetooth", "volume", "kbd-backlight", "battery", "clock", "date", "session" ]
 start = [ "control-center", "workspaces" ]
 scale = 1.125
 thickness = 42
@@ -122,6 +122,11 @@ scale = 1.4
 [widget.control-center]
 scale = 1.4
 
+[widget.kbd-backlight]
+font_scale = 0.7
+scale = 1.4
+type = "local/kbd-backlight:bar"
+
 [widget.network]
 scale = 1.4
 show_label = false
@@ -133,8 +138,9 @@ scale = 1.4
 scale = 1.4
 
 [widget.volume]
+font_scale = 0.7
 scale = 1.4
-show_label = false
+show_label = true
 
 [widget.workspaces]
 scale = 1.4

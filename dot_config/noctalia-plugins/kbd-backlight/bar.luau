@@ -11,11 +11,17 @@ local function readLevel()
   return math.floor(cur * 100 / max + 0.5)
 end
 
+-- Custom tree so the % text can be sized independently of the icon.
+local GLYPH_SIZE = 16
+local FONT_SIZE = 14
+
 local function render()
   local on = level ~= nil and level > 0
-  barWidget.setGlyph(on and "keyboard" or "keyboard-off")
-  barWidget.setText(level ~= nil and `{level}%` or "-")
   barWidget.setTooltip("Keyboard backlight - click: slider, scroll: adjust, right-click: on/off")
+  barWidget.render(ui.row({ align = "center", gap = 6 }, {
+    ui.glyph({ name = on and "keyboard" or "keyboard-off", size = GLYPH_SIZE }),
+    ui.label({ text = level ~= nil and `{level}%` or "-", fontSize = FONT_SIZE, color = "on_surface" }),
+  }))
 end
 
 local function setLevel(v)
