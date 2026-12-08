@@ -6,6 +6,5 @@ hl.config({
         kb_layout = "fr",
         kb_variant = "mac",
         natural_scroll = true,
-        sensitivity = -0.3,
     },
 })
